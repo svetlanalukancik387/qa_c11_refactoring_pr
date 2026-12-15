@@ -4,6 +4,7 @@
 import os
 import pytest
 from api_client import CourierAPIClient
+import requests
 
 
 @pytest.fixture
@@ -41,7 +42,6 @@ class TestCourierClient:
 
     def test_get_nonexistent_courier_raises(self, client):
         """Запрос несуществующего курьера вызывает ошибку 404."""
-        import requests
         with pytest.raises(requests.exceptions.HTTPError):
             client.get_courier_by_id(99999)
 
